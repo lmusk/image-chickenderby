@@ -1,0 +1,18 @@
+diff --git a/node_modules/@pixi/node/lib/adapter/NodeCanvasElement.d.ts b/node_modules/@pixi/node/lib/adapter/NodeCanvasElement.d.ts
+index ffc448f..4c43e09 100644
+--- a/node_modules/@pixi/node/lib/adapter/NodeCanvasElement.d.ts
++++ b/node_modules/@pixi/node/lib/adapter/NodeCanvasElement.d.ts
+@@ -25,9 +25,13 @@ export declare class NodeCanvasElement implements ICanvas {
+     set height(value: number);
+     get clientWidth(): number;
+     get clientHeight(): number;
++    // @ts-ignore
+     getContext(contextId: '2d', options?: ICanvasRenderingContext2DSettings | NodeCanvasRenderingContext2DSettings): CanvasRenderingContext2D | null;
++    // @ts-ignore
+     getContext(contextId: 'bitmaprenderer', options?: ImageBitmapRenderingContextSettings | NodeCanvasRenderingContext2DSettings): null;
++    // @ts-ignore
+     getContext(contextId: 'webgl' | 'experimental-webgl', options?: WebGLContextAttributes | NodeCanvasRenderingContext2DSettings): WebGLRenderingContext | null;
++    // @ts-ignore
+     getContext(contextId: 'webgl2' | 'experimental-webgl2', options?: WebGLContextAttributes | NodeCanvasRenderingContext2DSettings): null;
+     /**
+      * For image canvases, encodes the canvas as a PNG. For PDF canvases,

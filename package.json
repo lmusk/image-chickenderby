@@ -1,0 +1,36 @@
+{
+  "name": "image-chickenderby",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc && npm run copy:assets",
+    "start-local": "TS_NODE_FILES=true ts-node-dev src/index.ts",
+    "start": "xvfb-run node dist/index.js",
+    "copy:assets": "cpx 'assets/**' 'dist/assets'",
+    "lint:check": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "prepare": "patch-package",
+    "production": "pm2 start npm --name image -- start",
+    "reload": "yarn build && pm2 reload image --update-env"
+  },
+  "devDependencies": {
+    "@types/bunyan": "^1.8.8",
+    "@types/express": "^4.17.15",
+    "@typescript-eslint/eslint-plugin": "^5.48.2",
+    "@typescript-eslint/parser": "^5.48.2",
+    "cpx": "^1.5.0",
+    "eslint": "^8.32.0",
+    "patch-package": "^6.5.1",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "@pixi/node": "^7.1.0",
+    "async-lock": "^1.4.0",
+    "body-parser": "^1.20.1",
+    "bunyan": "^1.8.15",
+    "express": "^4.18.2",
+    "pixi-spine": "^4.0.0"
+  }
+}
