@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "build": "tsc && npm run copy:assets",
-    "start-local": "TS_NODE_FILES=true ts-node-dev src/index.ts",
+    "start-local": "cross-env TS_NODE_FILES=true ts-node-dev src/index.ts",
     "start": "xvfb-run node dist/index.js",
     "copy:assets": "cpx 'assets/**' 'dist/assets'",
     "lint:check": "eslint . --ext .ts",
@@ -30,6 +30,7 @@
     "async-lock": "^1.4.0",
     "body-parser": "^1.20.1",
     "bunyan": "^1.8.15",
+    "cross-env": "^7.0.3",
     "express": "^4.18.2",
     "pixi-spine": "^4.0.0"
   }
